@@ -69,3 +69,11 @@ src/
   lib/          utilidades y envío de pedidos de eliminación
 public/         imágenes, mapa de Argentina, manifest.json
 ```
+
+## Compilación automática (GitHub Actions)
+
+Cada cambio en `main` compila la app (`.github/workflows/compilar-apps.yml`). En la pestaña **Actions** del repositorio, entrá a la última ejecución y bajá:
+- `android-apk-prueba`: APK para instalar en Android.
+- `ios-app-simulador`: confirma que la versión de iPhone compila (sirve en el simulador de Xcode, no en un iPhone real).
+
+Para generar las versiones firmadas (Play Store / TestFlight), cargá los "secrets" que se indican al principio del workflow.

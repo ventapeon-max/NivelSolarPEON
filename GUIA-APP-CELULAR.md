@@ -56,7 +56,7 @@ Antes de cada versión nueva subí el número de versión: en `android/app/build
 
 - **Apple Developer Program**: US$ 99 por año (https://developer.apple.com/programs). Para empresa pide número D-U-N-S.
 - **Mac con Xcode 26 o más nuevo** para compilar y subir (o un servicio de compilación en la nube).
-- Ya están incluidos los textos que iOS muestra al pedir permisos de **ubicación** y **sensores de movimiento**, y el archivo de privacidad `ios/App/App/PrivacyInfo.xcprivacy`. En Xcode, arrastrá ese archivo dentro de la carpeta *App* del proyecto (tildando "Copy items if needed" y el target *App*) para que se incluya.
+- Ya están incluidos los textos que iOS muestra al pedir permisos de **ubicación** y **sensores de movimiento**, y el archivo de privacidad `ios/App/App/PrivacyInfo.xcprivacy` (ya agregado al proyecto de Xcode).
 - **Privacidad de la app** (App Store Connect): "Datos no recopilados" (o "Correo electrónico, para soporte" si configurás el formulario de eliminación).
 - **URL de política de privacidad y de soporte**: igual que en Google, hace falta la versión web publicada.
 - **Capturas**: tamaño 6,9" (1290×2796), en `tiendas/appstore-*.png`. Ícono 1024×1024 en `tiendas/`.
