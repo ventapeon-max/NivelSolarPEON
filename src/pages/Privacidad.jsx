@@ -5,67 +5,68 @@ export default function Privacidad() {
   return (
     <PaginaLegal titulo="Política de privacidad" actualizado="27 de noviembre de 2026">
       <p>
-        Esta política explica qué datos usa <strong>PEON Nivel Solar</strong> (en adelante, «la app»), para qué los usa
-        y cómo podés eliminarlos. La app es una herramienta de medición de inclinación para instalar paneles solares y
-        cercas eléctricas.
+        Esta política explica qué datos usa <strong>PEON Nivel Solar</strong> (en adelante, «la app») y para qué. La
+        app es una herramienta para medir la inclinación de paneles solares de boyeros y cercas eléctricas.
       </p>
-      <h2 className={H}>1. Datos que usamos</h2>
+      <p>
+        <strong>En resumen:</strong> la app no tiene cuentas ni inicio de sesión, no tiene publicidad y no envía tus
+        datos a ningún servidor. Todo se calcula en tu celular.
+      </p>
+      <h2 className={H}>1. Datos que usa la app</h2>
       <ul className="list-disc pl-5">
         <li>
-          <strong>Cuenta:</strong> correo electrónico y, si lo cargás, tu nombre. Se usan solo para identificar tu
-          cuenta e iniciar sesión.
+          <strong>Sensores de movimiento y orientación:</strong> se leen solo mientras el nivel automático o la brújula
+          están activos, para calcular el ángulo y el rumbo. Se procesan únicamente en tu celular y no se guardan ni se
+          envían.
         </li>
         <li>
-          <strong>Sensores del dispositivo:</strong> las lecturas del giroscopio y del sensor de orientación se procesan
-          únicamente en tu celular para calcular el ángulo. No se envían ni se guardan en servidores.
+          <strong>Ubicación:</strong> solo si tocás «GPS Automático», la app lee tu ubicación una vez para saber en qué
+          zona estás y recomendarte el ángulo. Se usa en el momento, en tu celular: no se guarda, no se envía a ningún
+          servidor ni a terceros y no se usa para publicidad. La app no usa la ubicación en segundo plano.
         </li>
         <li>
-          <strong>Ubicación:</strong> si tocás «GPS Automático», se lee tu ubicación aproximada una sola vez para
-          determinar la zona de inclinación recomendada. No se almacena, no se envía a terceros y no se usa para
-          publicidad.
-        </li>
-        <li>
-          <strong>Solicitudes de eliminación:</strong> si pedís borrar tu cuenta, guardamos el correo y el motivo que
-          escribas para poder procesar el pedido.
+          <strong>Preferencias:</strong> la app guarda en tu celular si elegiste «No volver a mostrar» el tutorial. Ese
+          dato no sale del dispositivo.
         </li>
       </ul>
-      <h2 className={H}>2. Para qué los usamos</h2>
+      <h2 className={H}>2. Datos que no recopilamos</h2>
       <p>
-        Solo para que la app funcione: mostrarte el ángulo, sugerir la inclinación según tu zona, mantener tu sesión y
-        atender pedidos de soporte o de eliminación de datos. No usamos tus datos para publicidad ni perfilado.
+        No pedimos nombre, correo, teléfono ni ningún otro dato personal para usar la app. No usamos herramientas de
+        analítica, publicidad ni seguimiento, y no creamos perfiles de usuarios.
       </p>
       <h2 className={H}>3. Con quién los compartimos</h2>
       <p>
-        No vendemos ni alquilamos tus datos. No los compartimos con terceros, salvo el proveedor de infraestructura que
-        aloja la app y procesa el inicio de sesión y el correo, y solo en la medida necesaria para prestar el servicio.
+        Con nadie. Como la app no envía datos, no hay nada que vender, alquilar ni compartir con terceros.
       </p>
       <h2 className={H}>4. Permisos del dispositivo</h2>
       <p>
         La app puede pedir permiso de <strong>sensores de movimiento</strong> y de <strong>ubicación</strong>. Son
-        opcionales: si los rechazás, la app sigue funcionando con la barra de «Ajuste manual». Podés revocarlos en
-        cualquier momento desde los ajustes de tu teléfono.
+        opcionales: si los rechazás, podés seguir usando el mapa (tocando tu zona) y la barra de «Ajuste manual». Podés
+        quitarlos en cualquier momento desde los ajustes de tu teléfono.
       </p>
-      <h2 className={H}>5. Conservación</h2>
+      <h2 className={H}>5. Conservación y eliminación</h2>
       <p>
-        Conservamos los datos de tu cuenta mientras exista. Las lecturas de sensores y la ubicación no se almacenan. Los
-        pedidos de eliminación se conservan el tiempo necesario para completarlos.
+        No guardamos datos tuyos en servidores, así que no hay nada que borrar de nuestro lado. Para borrar lo que la
+        app guarda en tu celular, alcanza con desinstalarla o borrar sus datos desde los ajustes del teléfono.
       </p>
-      <h2 className={H}>6. Cómo eliminar tu cuenta y tus datos</h2>
+      <h2 className={H}>6. Si nos escribís</h2>
       <p>
-        Podés pedir la eliminación definitiva de tu cuenta y de los datos asociados desde{" "}
+        Si nos contactás desde el{" "}
         <Link to="/eliminar-cuenta" className={CLASE_ENLACE}>
-          esta página
+          formulario de contacto y eliminación
         </Link>
-        . Procesamos el pedido y te contactamos al correo indicado para confirmarlo.
+        , recibimos solo el correo y el mensaje que escribas, y los usamos únicamente para responderte. Los borramos
+        cuando ya no hacen falta, o antes si nos lo pedís.
       </p>
       <h2 className={H}>7. Menores</h2>
       <p>
-        La app está destinada a personas mayores de 18 años. No recopilamos datos de menores de forma consciente.
+        La app es una herramienta de trabajo pensada para personas adultas. No recopilamos datos de nadie, tampoco de
+        menores.
       </p>
       <h2 className={H}>8. Seguridad</h2>
       <p>
-        Aplicamos medidas razonables para proteger la información: transmisión cifrada y acceso restringido a los datos
-        de la cuenta.
+        Como los datos de los sensores y la ubicación nunca salen de tu celular, no se exponen en internet. Si nos
+        escribís, tratamos tu correo con acceso restringido.
       </p>
       <h2 className={H}>9. Cambios</h2>
       <p>
@@ -74,7 +75,7 @@ export default function Privacidad() {
       </p>
       <h2 className={H}>10. Contacto</h2>
       <p>
-        Por consultas sobre privacidad o para ejercer tus derechos sobre tus datos, escribinos desde el{" "}
+        Por cualquier consulta sobre privacidad, escribinos desde el{" "}
         <Link to="/eliminar-cuenta" className={CLASE_ENLACE}>
           formulario de contacto y eliminación
         </Link>
