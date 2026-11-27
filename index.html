@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/jpeg" href="/img/logo-peon.jpg" />
+    <link rel="apple-touch-icon" href="/img/icono-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      // Modo oscuro automático según el sistema (Android WebView incluido).
+      try {
+        var mql = window.matchMedia("(prefers-color-scheme: dark)");
+        var syncDark = function () { document.documentElement.classList.toggle("dark", mql.matches); };
+        syncDark();
+        if (mql.addEventListener) mql.addEventListener("change", syncDark);
+        else if (mql.addListener) mql.addListener(syncDark);
+      } catch (e) {}
+    </script>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="description" content="Nivel solar de precisión para orientar boyeros eléctricos: zonas de Argentina, GPS y sensores del celular." />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Nivel Solar" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PEON Cercas Eléctricas" />
+    <meta property="og:title" content="Nivel Solar Pro · PEON Cercas Eléctricas" />
+    <meta property="og:description" content="Medí la inclinación del boyero (electrificador) con tu celular para instalar correctamente tus paneles solares o cercas eléctricas." />
+    <meta property="og:image" content="/img/logo-peon.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Nivel Solar Pro · PEON Cercas Eléctricas</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
