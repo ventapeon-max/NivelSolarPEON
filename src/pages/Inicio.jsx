@@ -10,6 +10,7 @@ import Tutorial, { IMG_CELULAR_SOBRE_PANEL, ALT_CELULAR_SOBRE_PANEL } from "@/co
 import CarruselLogos from "@/components/CarruselLogos";
 import { AR_ZONAS, AR_POS_ETIQUETAS, indiceZonaPorLatitudAR } from "@/data/argentina";
 import { MAPAS_PAISES, PAISES } from "@/data/paises";
+import { gpsDisponible, obtenerLatitud } from "@/lib/ubicacion";
 
 // Tolerancia (en grados) para considerar que se alcanzó el ángulo de la zona.
 const TOLERANCIA = 0.8;
@@ -106,40 +107,40 @@ export default function Inicio() {
     setGuia(GUIA_INICIAL);
   };
 
-  const usarGps = () => {
-    if (!navigator.geolocation) {
+  const usarGps = async () => {
+    if (!gpsDisponible()) {
       setGuia({ texto: "GPS no soportado.", ok: false });
       return;
     }
     setGuia({ texto: "Obteniendo GPS...", ok: true });
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const lat = Math.abs(pos.coords.latitude);
-        if (pais !== "AR") {
-          const mapa = MAPAS_PAISES[pais];
-          const i = mapa.indiceGps(lat);
-          seleccionarZona({
-            angulo: mapa.zonas[i].angulo,
-            nombre: `GPS: ${mapa.zonas[i].nombre}`,
-            indice: i,
-            pinX: (mapa.zonas[i].x / mapa.w) * 100,
-            pinY: (mapa.zonas[i].y / mapa.h) * 100,
-          });
-          return;
-        }
-        const i = indiceZonaPorLatitudAR(lat);
-        const z = AR_ZONAS[i];
-        seleccionarZona({
-          angulo: z.angulo,
-          nombre: `GPS: ${z.nombre}`,
-          indice: i,
-          pinX: AR_POS_ETIQUETAS[i].x,
-          pinY: AR_POS_ETIQUETAS[i].y,
-        });
-      },
-      () => setGuia({ texto: "GPS denegado. Tocá el mapa.", ok: false }),
-      { timeout: 10000 },
-    );
+    let lat;
+    try {
+      lat = Math.abs(await obtenerLatitud({ timeout: 10000 }));
+    } catch {
+      setGuia({ texto: "GPS denegado. Tocá el mapa.", ok: false });
+      return;
+    }
+    if (pais !== "AR") {
+      const mapa = MAPAS_PAISES[pais];
+      const i = mapa.indiceGps(lat);
+      seleccionarZona({
+        angulo: mapa.zonas[i].angulo,
+        nombre: `GPS: ${mapa.zonas[i].nombre}`,
+        indice: i,
+        pinX: (mapa.zonas[i].x / mapa.w) * 100,
+        pinY: (mapa.zonas[i].y / mapa.h) * 100,
+      });
+      return;
+    }
+    const i = indiceZonaPorLatitudAR(lat);
+    const z = AR_ZONAS[i];
+    seleccionarZona({
+      angulo: z.angulo,
+      nombre: `GPS: ${z.nombre}`,
+      indice: i,
+      pinX: AR_POS_ETIQUETAS[i].x,
+      pinY: AR_POS_ETIQUETAS[i].y,
+    });
   };
 
   const moverManual = (v) => {
