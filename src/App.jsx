@@ -25,7 +25,7 @@ function ScrollAlCambiarRuta() {
 export default function App() {
   return (
     <>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
         <ScrollAlCambiarRuta />
         <Routes>
           <Route path="/" element={<Inicio />} />

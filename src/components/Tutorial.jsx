@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, ChevronLeft, Compass, MapPin, RadioTower, SlidersHorizontal, Sun, X } from "lucide-react";
 
-export const IMG_CELULAR_SOBRE_PANEL = "/img/celular-sobre-panel.png";
+export const IMG_CELULAR_SOBRE_PANEL = `${import.meta.env.BASE_URL}img/celular-sobre-panel.png`;
 export const ALT_CELULAR_SOBRE_PANEL = "Celular apoyado sobre el panel solar inclinado del boyero midiendo el ángulo";
 
 const PASOS = [
@@ -37,7 +37,7 @@ const PASOS = [
     titulo: "Alternativa · Ajuste manual",
     texto:
       'Si tu teléfono no tiene sensores: colocá el celular vertical (de pie) al lado del módulo solar, según la imagen ilustrativa, deslizá la barra "Ajuste manual" hasta la inclinación adecuada según tu zona en el mapa y mové el módulo solar hasta igualar el ángulo de inclinación que muestra la app.',
-    imagen: "/img/celular-vertical.jpg",
+    imagen: `${import.meta.env.BASE_URL}img/celular-vertical.jpg`,
   },
   {
     icono: Check,

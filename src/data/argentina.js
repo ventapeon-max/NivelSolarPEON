@@ -1,7 +1,7 @@
 // Mapa de Argentina: imagen de fondo, divisorias de zonas (curvas Bézier),
 // etiquetas de ángulo y zonas de inclinación recomendadas.
 
-export const MAPA_ARGENTINA_IMG = "/mapa-argentina.jpg";
+export const MAPA_ARGENTINA_IMG = `${import.meta.env.BASE_URL}mapa-argentina.jpg`;
 export const AR_ANCHO = 307;
 export const AR_ALTO = 600;
 

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
 const LOGOS = [
-  { url: "/img/logo-peon.jpg", alt: "PEON Cercas Eléctricas" },
-  { url: "/img/tienda-peon.png", alt: "Tienda PEON" },
+  { url: `${import.meta.env.BASE_URL}img/logo-peon.jpg`, alt: "PEON Cercas Eléctricas" },
+  { url: `${import.meta.env.BASE_URL}img/tienda-peon.png`, alt: "Tienda PEON" },
 ];
 const INTERVALO_MS = 3500;
 
