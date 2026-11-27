@@ -13,7 +13,7 @@ Ese APK está firmado con una clave de prueba: sirve para probar, no para subir 
 
 ### iPhone
 Para instalar en iPhone hace falta compilar en una **Mac** con Xcode (o usar un servicio en la nube como Codemagic, que compila iOS desde Windows). Mientras tanto, podés probar la versión web en el iPhone:
-1. Entrá a https://app.netlify.com/drop y arrastrá la carpeta `sitio-web` (es gratis).
+1. Entrá a https://app.netlify.com/drop y descomprimí `sitio-web.zip` y arrastrá la carpeta (es gratis).
 2. Netlify te da una dirección `https://….netlify.app`. Abrila en Safari en el iPhone.
 3. Los sensores y el GPS solo funcionan con `https`, por eso no sirve abrirla desde la PC por la red local.
 
