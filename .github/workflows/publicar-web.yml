@@ -31,6 +31,11 @@ jobs:
           BASE_PATH: /NivelSolarPEON/
       # Las rutas como /privacidad las resuelve la app: GitHub Pages sirve 404.html para ellas.
       - run: cp dist/index.html dist/404.html
+      # Las páginas legales tienen que responder 200 (Google Play revisa la URL de la política de privacidad).
+      - run: |
+          for ruta in privacidad eliminar-cuenta; do
+            mkdir -p dist/$ruta && cp dist/index.html dist/$ruta/index.html
+          done
       - uses: actions/configure-pages@v5
         with:
           enablement: true
