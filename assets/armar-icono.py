@@ -6,6 +6,24 @@ def recorte(img, umbral=40):
     m = ImageOps.invert(img).convert('L').point(lambda v: 255 if v > umbral else 0)
     return img.crop(m.getbbox())
 ilu = recorte(ilu)
+from PIL import ImageFilter, ImageChops
+GROSOR = int(sys.argv[4]) if len(sys.argv) > 4 else 7
+def engrosar(img, cond, tam):
+    px = img.load(); m = Image.new('L', img.size, 0); pm = m.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            r, g, b_ = px[x, y]
+            if cond(r, g, b_): pm[x, y] = 255
+    sl = Image.new('RGB', img.size, 'white'); sl.paste(img, mask=m)
+    out = img.copy(); out.paste(sl.filter(ImageFilter.MinFilter(tam)), mask=m.filter(ImageFilter.MaxFilter(tam)))
+    return out
+L = lambda r, g, b_: (r * 299 + g * 587 + b_ * 114) // 1000
+# contornos azules: bien gruesos
+ilu = engrosar(ilu, lambda r, g, b_: L(r, g, b_) < 170 and b_ - r > 35, GROSOR)
+# líneas grises/negras del boyero: un poco más gruesas (no las doradas del panel)
+ilu = engrosar(ilu, lambda r, g, b_: L(r, g, b_) < 130 and abs(b_ - r) <= 35 and not (r - b_ > 15), 3)
+# margen para que el engrosado no quede cortado
+ilu = ImageOps.expand(ilu, border=GROSOR, fill='white')
 # Logo PEON con su rayo completo, sin el personaje ni "CERCAS ELÉCTRICAS"
 F = 2103 / 2000
 x0, y0 = int(500 * F), int(165 * F)
@@ -61,18 +79,36 @@ def componer(lado, caja, fondo):
     return lienzo
 
 blanco = (255, 255, 255, 255)
-solo = componer(1024, 800, blanco).convert('RGB')        # iPhone / web / tiendas
+solo = componer(1024, 740, blanco).convert('RGB')        # iPhone / web / tiendas
+from PIL import ImageDraw as _D
+B = 36
+_m = Image.new('L', (1024, 1024), 0)
+_D.Draw(_m).rounded_rectangle((B, B, 1023 - B, 1023 - B), radius=int(1024 * 0.2237) - B, fill=255)
+_negro = Image.new('RGB', (1024, 1024), 'black'); _negro.paste(solo, mask=_m); solo = _negro
 solo.save('icon-only.png')
-fg = componer(1024, 700, (255, 255, 255, 0))             # Android adaptable: zona segura
+fg = componer(1024, 740, (255, 255, 255, 0))             # Android adaptable: zona segura
 fg.save('icon-foreground.png')
-Image.new('RGB', (1024, 1024), 'white').save('icon-background.png')
+fondo = Image.new('RGB', (1024, 1024), 'black')
+d_ = _D.Draw(fondo); r_ = int(1024 * 0.455); c_ = 512
+d_.ellipse((c_ - r_, c_ - r_, c_ + r_, c_ + r_), fill='white')
+fondo.save('icon-background.png')
 # Vista previa: cuadrado iOS redondeado y círculo Android
 from PIL import ImageDraw
 prev = Image.new('RGB', (1100, 560), (230, 230, 235))
 m = Image.new('L', (512, 512), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, 511, 511), 115, fill=255)
 prev.paste(solo.resize((512, 512), Image.LANCZOS), (20, 24), m)
-fgc = Image.alpha_composite(Image.new('RGBA', (1024, 1024), blanco), fg).convert('RGB')
+fgc = Image.alpha_composite(fondo.convert('RGBA'), fg).convert('RGB')
 vis = fgc.resize((512, 512), Image.LANCZOS)  # capacitor-assets ya aplica el inset: la imagen entera es lo visible
 c = Image.new('L', (512, 512), 0); ImageDraw.Draw(c).ellipse((0, 0, 511, 511), fill=255)
 prev.paste(vis, (568, 24), c)
-prev.save('vista-previa.png')
+chico = Image.new('RGB', (1100, 760), (230, 230, 235)); chico.paste(prev, (0, 0))
+fondo_cel = Image.new('RGB', (1100, 200), (40, 70, 110)); chico.paste(fondo_cel, (0, 560))
+x = 40
+for tam in (140, 96, 64):
+    mm = Image.new('L', (tam, tam), 0); ImageDraw.Draw(mm).rounded_rectangle((0, 0, tam - 1, tam - 1), int(tam * 0.2237), fill=255)
+    chico.paste(solo.resize((tam, tam), Image.LANCZOS), (x, 590), mm); x += tam + 30
+x = 600
+for tam in (140, 96, 64):
+    cc = Image.new('L', (tam, tam), 0); ImageDraw.Draw(cc).ellipse((0, 0, tam - 1, tam - 1), fill=255)
+    chico.paste(fgc.resize((tam, tam), Image.LANCZOS), (x, 590), cc); x += tam + 30
+chico.save('vista-previa.png')
