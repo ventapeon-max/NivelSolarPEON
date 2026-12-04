@@ -67,36 +67,37 @@ export default function Brujula({ hemisferio }) {
   return (
     <div
       style={{ marginTop: "env(safe-area-inset-top)" }}
-      className="absolute left-3 top-[68px] z-30 w-[132px] select-none rounded-2xl border border-neutral-200 bg-white/95 p-2.5 text-center shadow-[0_10px_30px_rgba(0,0,0,0.16)] backdrop-blur transition-all duration-300 dark:border-neutral-700 dark:bg-neutral-900/95"
+      className="absolute left-3 top-[68px] z-30 w-[100px] select-none rounded-2xl border border-neutral-200 bg-white/95 p-2 text-center shadow-[0_10px_30px_rgba(0,0,0,0.16)] backdrop-blur transition-all duration-300 dark:border-neutral-700 dark:bg-neutral-900/95"
     >
       <button
         onClick={alternar}
         title="Brújula magnética"
         aria-label="Brújula magnética"
-        className={`flex w-full items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-[12px] font-bold transition-colors ${activa ? "bg-[#0066cc] text-white hover:bg-[#0055aa] dark:bg-[#0a66c2] dark:hover:bg-[#084e94]" : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"}`}
+        className={`flex w-full items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 text-[12px] font-bold transition-colors ${activa ? "bg-[#0066cc] text-white hover:bg-[#0055aa] dark:bg-[#0a66c2] dark:hover:bg-[#084e94]" : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"}`}
       >
         <Compass className="h-4 w-4" />
         Brújula
       </button>
       {activa && rumbo != null && (
         <>
-          <div className="relative mx-auto mt-1.5 h-[96px] w-[96px] rounded-full border-2 border-neutral-300 bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-800">
+          <div className="relative mx-auto mt-1.5 h-[78px] w-[78px] rounded-full border-2 border-neutral-300 bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-800">
             <div className="absolute inset-0" style={{ transform: `rotate(${-rumbo}deg)`, transition: "transform 0.1s linear" }}>
               <div className="absolute left-1/2 top-0.5 flex -translate-x-1/2 flex-col items-center">
                 <span className="text-[13px] font-bold leading-none text-[#d90000] dark:text-red-400">{letra}</span>
-                <span className="mt-0.5 block h-3.5 w-1 rounded bg-[#d90000] dark:bg-red-400" />
+                <span className="mt-0.5 block h-3 w-1 rounded bg-[#d90000] dark:bg-red-400" />
               </div>
             </div>
             <div className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-400 dark:bg-neutral-500" />
           </div>
-          <p className="mt-1 text-[12px] font-bold leading-tight text-neutral-600 dark:text-neutral-300">
-            {esSur ? "Norte" : "Sur"} magnético · {rumbo}°
+          <p className="mt-1 text-[11px] font-bold leading-tight text-neutral-600 dark:text-neutral-300">
+            {esSur ? "Norte" : "Sur"} magnético
+            <span className="block">{rumbo}°</span>
           </p>
         </>
       )}
       {activa && rumbo == null && (
         <p
-          className={`mt-1.5 text-[12px] font-bold leading-snug ${sinBrujula ? "text-[#8a6100] dark:text-amber-300" : "text-neutral-500 dark:text-neutral-400"}`}
+          className={`mt-1.5 text-[11px] font-bold leading-snug ${sinBrujula ? "text-[#8a6100] dark:text-amber-300" : "text-neutral-500 dark:text-neutral-400"}`}
         >
           {sinBrujula
             ? `Tu teléfono no tiene brújula. En el hemisferio ${esSur ? "sur" : "norte"}, orientá el panel solar hacia el ${destino}.`

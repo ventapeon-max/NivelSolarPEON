@@ -17,7 +17,7 @@ export default function CarruselLogos() {
       style={{ marginTop: "env(safe-area-inset-top)" }}
       className="flex select-none items-center rounded-xl border border-neutral-200 bg-white px-1.5 py-1 shadow-[0_6px_24px_rgba(0,0,0,0.12)] backdrop-blur dark:border-neutral-700"
     >
-      <div className="relative h-20 w-[100px]">
+      <div className="relative h-20 w-[100px] max-[359px]:h-[60px] max-[359px]:w-[76px]">
         {LOGOS.map((logo, i) => (
           <img
             key={logo.url}
